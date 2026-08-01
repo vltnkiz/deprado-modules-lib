@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import accuracy_score, log_loss
 
-from ml_pipeline.cross_validation.purgedKFold import PurgedKFold
+from ml_pipeline.cross_validation.purged_kfold import PurgedKFold
 
 
 def featImpMDA(clf, X, y, cv, sample_weight, t1, pctEmbargo, scoring="neg_log_loss"):

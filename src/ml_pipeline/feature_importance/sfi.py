@@ -3,7 +3,7 @@ import pandas as pd
 from ml_pipeline.cross_validation.cv_score import cvScore
 
 
-def auxFeatImpSFI(featNames, clf, trnsX, cont, scoring, cvGen):
+def featImpSFI(featNames, clf, trnsX, cont, scoring, cvGen):
     imp = pd.DataFrame(columns=["mean", "std"])
     for featName in featNames:
         df0 = cvScore(

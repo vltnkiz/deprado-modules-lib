@@ -8,11 +8,11 @@ def getTestData(n_features=40, n_informative=10, n_redundant=10, n_samples=10000
         shuffle=False)
 
     df0 = pd.date_range(periods=n_samples, freq='B', end=pd.Timestamp.today())
-    trnsX, cont = pd.DataFrame(trnsX, index=df0), pd.Series(cont, index=df0).to_frame('bin')
+    features, labels = pd.DataFrame(trnsX, index=df0), pd.Series(cont, index=df0).to_frame('bin')
     df0 = ['I_' + str(i) for i in range(n_informative)] + \
         ['R_' + str(i) for i in range(n_redundant)]
     df0 += ['N_' + str(i) for i in range(n_features - len(df0))]
-    trnsX.columns = df0
-    cont['w'] = 1. / cont.shape[0]
-    cont['t1'] = pd.Series(cont.index, index=cont.index)
-    return trnsX, cont
+    features.columns = df0
+    labels['w'] = 1. / labels.shape[0]
+    labels['t1'] = pd.Series(labels.index, index=labels.index)
+    return features, labels
