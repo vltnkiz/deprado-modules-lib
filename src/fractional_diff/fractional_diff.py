@@ -102,6 +102,6 @@ def find_optimal_d(
         max_d_p_value = p_value
 
     raise ValueError(
-        f"No value of d in range [0, {d_max}] passes ADF test (adf_threshold={adf_threshold}). "
+        f"No value of d in range [0, {d_max}] passes ADF test (adf_threshold={adf_threshold})."
         f"P-value at d={d_values[-1]:.3f}: {max_d_p_value:.6f}"
     )
