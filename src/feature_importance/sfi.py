@@ -1,7 +1,7 @@
 import pandas as pd
-from typing import List
 
 from cross_validation.cv_score import cvScore
+
 from .base import FeatureImportance
 
 
@@ -22,7 +22,7 @@ class SingleFeatureImportance(FeatureImportance):
 
     def calculate(
         self,
-        feature_names: List[str],
+        feature_names: list[str],
         clf,
         X: pd.DataFrame,
         target_data: dict,
@@ -58,4 +58,3 @@ class SingleFeatureImportance(FeatureImportance):
             imp.loc[feature_name, "std"] = cv_scores.std() * cv_scores.shape[0] ** -0.5
 
         return imp
-

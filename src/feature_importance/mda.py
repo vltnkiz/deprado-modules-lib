@@ -1,9 +1,11 @@
+from typing import Literal
+
 import numpy as np
 import pandas as pd
-from typing import Literal
 from sklearn.metrics import accuracy_score, log_loss
 
 from cross_validation.purged_kfold import PurgedKFold
+
 from .base import FeatureImportance
 
 
@@ -129,4 +131,3 @@ class MeanDecreaseAccuracy(FeatureImportance):
             axis=1,
         )
         return importance
-

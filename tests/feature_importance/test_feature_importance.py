@@ -4,14 +4,13 @@ import pytest
 from sklearn.datasets import make_classification
 from sklearn.ensemble import RandomForestClassifier
 
+from cross_validation.purged_kfold import PurgedKFold
 from feature_importance import (
     FeatureImportance,
     MeanDecreaseAccuracy,
     MeanDecreaseImpurity,
     SingleFeatureImportance,
 )
-from cross_validation.purged_kfold import PurgedKFold
-from cross_validation.cv_score import cvScore
 
 
 @pytest.fixture

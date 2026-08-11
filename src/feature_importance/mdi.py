@@ -1,6 +1,5 @@
 import numpy as np
 import pandas as pd
-from typing import List
 
 from .base import FeatureImportance
 
@@ -21,7 +20,7 @@ class MeanDecreaseImpurity(FeatureImportance):
         >>> importance = mdi.calculate(clf, feature_names)
     """
 
-    def calculate(self, fit, feature_names: List[str]) -> pd.DataFrame:
+    def calculate(self, fit, feature_names: list[str]) -> pd.DataFrame:
         """
         Calculate mean decrease in impurity.
 
