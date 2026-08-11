@@ -1,6 +1,12 @@
-from .mda import featImpMDA
-from .mdi import featImpMDI
-from .sfi import featImpSFI
-from .testData import getTestData
+from .base import FeatureImportance
+from .mda import MeanDecreaseAccuracy
+from .mdi import MeanDecreaseImpurity
+from .sfi import SingleFeatureImportance
 
-__all__ = ["getTestData", "featImpMDI", "featImpMDA", "featImpSFI"]
+__all__ = [
+    "FeatureImportance",
+    "MeanDecreaseAccuracy",
+    "MeanDecreaseImpurity",
+    "SingleFeatureImportance",
+]
+
