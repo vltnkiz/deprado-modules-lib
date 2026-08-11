@@ -1,4 +1,4 @@
-# Machine Learning Pipeline Library
+# ML DePrado Library
 
 This project is a library designed to facilitate the development of machine learning pipelines. It includes modules for event-driven sampling, labeling techniques, sample weight calculations, and fractional differentiation methods.
 
