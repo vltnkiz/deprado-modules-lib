@@ -94,3 +94,30 @@ class TestFindOptimalD:
         )
         expected_values = np.arange(0, 1.5 + d_step / 2, d_step)
         assert any(np.isclose(result, val) for val in expected_values)
+
+    def test_exactly_10_samples(self):
+        """Test with exactly 10 samples (minimum valid length)."""
+        np.random.seed(123)
+        series = pd.Series(np.cumsum(np.random.normal(0, 1, 10)))
+        try:
+            result = find_optimal_d(series, d_max=1.5, d_step=0.5)
+            assert isinstance(result, float)
+            assert result >= 0
+        except ValueError as e:
+            assert "No value of d" in str(e), "Should fail gracefully with minimal data"
+
+    def test_constant_series_raises_error(self):
+        """Test that constant series raises error (no variance to test)."""
+        series = pd.Series([5.0] * 50)
+        with pytest.raises(ValueError, match="No value of d"):
+            find_optimal_d(series, d_max=1.0, d_step=0.1)
+
+    def test_real_financial_data_synthetic_price(self):
+        """Test with synthetic stock price data (exponential random walk)."""
+        np.random.seed(42)
+        log_returns = np.random.normal(0.001, 0.02, 100)
+        price = np.exp(np.cumsum(log_returns)) * 100
+        series = pd.Series(price, name="synthetic_stock_price")
+        result = find_optimal_d(series, d_max=1.0, d_step=0.2, adf_threshold=0.05)
+        assert isinstance(result, float)
+        assert 0 <= result <= 1.0, "Should find d in reasonable range for financial data"
