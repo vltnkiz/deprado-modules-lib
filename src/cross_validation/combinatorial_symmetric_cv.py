@@ -1,8 +1,7 @@
 from itertools import combinations
 
-import numpy as np
-
 import matplotlib.pyplot as plt
+import numpy as np
 
 
 class CombinatorialSymmetricCV:
@@ -15,7 +14,6 @@ class CombinatorialSymmetricCV:
         # Ensure S is an even number as required by the math
         if n_splits % 2 != 0:
             raise ValueError("Number of splits (S) must be an even number.")
-
         self.S = n_splits
         self.S_half = int(n_splits / 2)
         self.logits = None
@@ -81,7 +79,7 @@ class CombinatorialSymmetricCV:
             oos_performance = self._calculate_performance(oos_data)
             logit = self._calculate_logit(is_performance, oos_performance)
             logits.append(logit)
-        
+
         self.logits = np.array(logits)
         self.pbo = np.mean(self.logits < 0)
         return self.pbo
@@ -92,9 +90,27 @@ class CombinatorialSymmetricCV:
             raise RuntimeError("No logits found. Run estimate_pbo() first.")
 
         fig, ax = plt.subplots(figsize=figsize)
-        ax.hist(self.logits[~np.isnan(self.logits)], bins=bins, edgecolor="black", color="steelblue", alpha=0.8)
-        ax.axvline(0, color="red", linestyle="--", linewidth=1.5, label=f"logit=0  (PBO={self.pbo:.3f})")
-        ax.axvline(np.nanmean(self.logits), color="orange", linestyle="--", linewidth=1.5, label=f"mean={np.nanmean(self.logits):.3f}")
+        ax.hist(
+            self.logits[~np.isnan(self.logits)],
+            bins=bins,
+            edgecolor="black",
+            color="steelblue",
+            alpha=0.8,
+        )
+        ax.axvline(
+            0,
+            color="red",
+            linestyle="--",
+            linewidth=1.5,
+            label=f"logit=0  (PBO={self.pbo:.3f})",
+        )
+        ax.axvline(
+            np.nanmean(self.logits),
+            color="orange",
+            linestyle="--",
+            linewidth=1.5,
+            label=f"mean={np.nanmean(self.logits):.3f}",
+        )
         ax.set_title("CSCV Logits Distribution")
         ax.set_xlabel("Logit λ")
         ax.set_ylabel("Frequency")
@@ -102,4 +118,3 @@ class CombinatorialSymmetricCV:
         plt.tight_layout()
         plt.show()
         return fig, ax
-

@@ -1,4 +1,8 @@
 .venv
 .ruff_cache
 .vscode
+.claude
+.pytest_cache
 to_do.md
+skills-lock.json
+.agents

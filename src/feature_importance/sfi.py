@@ -1,6 +1,6 @@
 import pandas as pd
 
-from ml_pipeline.cross_validation.cv_score import cvScore
+from cross_validation.cv_score import cvScore
 
 
 def featImpSFI(featNames, clf, trnsX, cont, scoring, cvGen):

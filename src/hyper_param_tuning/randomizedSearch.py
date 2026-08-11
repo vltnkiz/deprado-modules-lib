@@ -3,7 +3,7 @@ from sklearn.ensemble import BaggingClassifier
 from sklearn.model_selection import GridSearchCV, RandomizedSearchCV
 from sklearn.pipeline import Pipeline
 
-from ml_pipeline.cross_validation.purged_kfold import PurgedKFold
+from cross_validation.purged_kfold import PurgedKFold
 
 
 def clfHyperFit(

@@ -4,7 +4,7 @@ from itertools import combinations
 import numpy as np
 import pandas as pd
 
-from ml_pipeline.cross_validation.purge_embargo import get_embargo_mask, get_purge_mask
+from cross_validation.purge_embargo import get_embargo_mask, get_purge_mask
 
 
 class CombinatorialPurgedCV:
